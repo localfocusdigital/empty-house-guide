@@ -3,7 +3,7 @@
 /* Colors are taken from the paintings: mulberry paper, ink, indigo wash, persimmon. */
 :root{color-scheme:light;--ink:#23282e;--soft:#4f5a63;--paper:#f3f4f0;--sheet:#fbfcf9;--line:#c3ccd0;--indigo:#33566f;--persimmon:#a8420f;--wash:#dde5e8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.7 "Gowun Batang",Georgia,serif}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1.125rem/1.7 "Gowun Batang",Georgia,serif}
 strong,b,th{font-weight:700}
 a{color:var(--indigo);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{color:var(--persimmon)}
@@ -30,7 +30,7 @@ li{margin-bottom:.45rem}
 .sources{border-top:1px solid var(--line);margin-top:3rem;font-size:1rem}.sources h2{font-size:1.25rem;margin-top:1.25rem}
 .sources a{overflow-wrap:anywhere}
 /* Home scene runs under the header, with the headline in its empty sky. */
-.scene{position:relative;margin:-5rem calc(50% - 50vw) 0;height:clamp(30rem,36vw,44rem);background:url("{{BASE}}/static/art/hero.webp") right 40%/cover no-repeat;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.scene{position:relative;margin:-5rem calc(50% - 50vw) 0;height:clamp(30rem,36vw,44rem);background:url("{{BASE}}/static/art/hero.webp?v={{VER}}") right 40%/cover no-repeat;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
 .scene div{max-width:70rem;margin:auto;padding:clamp(7rem,10vw,11rem) 1.25rem 0}
 .scene h1{max-width:7em;margin:0 0 .75rem}.scene .lede{max-width:21rem}
 .scene+.tag{margin-top:-1.5rem}
@@ -70,7 +70,7 @@ footer a{margin-right:1.25rem}
 @media(max-width:68rem){
 .scene{margin-top:0;height:auto;background:none;-webkit-mask:none;mask:none}
 .scene div{padding-top:.5rem}.scene .lede,.scene h1{max-width:none}
-.scene::after{content:"";display:block;aspect-ratio:67/45;background:url("{{BASE}}/static/art/hero-small.webp") center/cover;-webkit-mask:linear-gradient(transparent,#000 14% 88%,transparent);mask:linear-gradient(transparent,#000 14% 88%,transparent)}
+.scene::after{content:"";display:block;aspect-ratio:67/45;background:url("{{BASE}}/static/art/hero-small.webp?v={{VER}}") center/cover;-webkit-mask:linear-gradient(transparent,#000 14% 88%,transparent);mask:linear-gradient(transparent,#000 14% 88%,transparent)}
 .scene+.tag{margin-top:0}
 }
 @media(min-width:40rem) and (max-width:68rem){.scene::after{aspect-ratio:2/1}}

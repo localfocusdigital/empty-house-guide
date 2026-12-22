@@ -1,5 +1,5 @@
 """Builds the site into dist/. Standard library only. Run: python build.py"""
-import html, json, re, shutil
+import hashlib, html, json, re, shutil
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
@@ -12,6 +12,8 @@ TAG, ADS = CFG["amazon_associates_tag"], CFG["adsense_publisher_id"]
 CFG["monetized"] = bool(TAG or ADS)
 DIST = ROOT / "dist"
 esc = html.escape
+# Changes whenever a static file does, so browsers never pair new pages with old styles.
+VER = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "static").rglob("*")) if f.is_file())).hexdigest()[:8]
 
 NAV = [("freeze-check", "Freeze check"), ("checklist", "Checklist"), ("heat-or-drain", "Heat or drain"), ("guides", "All guides")]
 
@@ -91,7 +93,7 @@ def render(p, pages):
     if p["sources"]:
         src = '<section class="sources"><h2>Sources</h2><ul>' + "".join(
             f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a></li>' for t, u in p["sources"]) + "</ul></section>"
-    scripts = "".join(f'<script src="{BASE}/static/{s}" defer></script>' for s in p.get("scripts", "").split())
+    scripts = "".join(f'<script src="{BASE}/static/{s}?v={VER}" defer></script>' for s in p.get("scripts", "").split())
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,7 +101,7 @@ def render(p, pages):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {chr(10).join(head)}
 <link rel="icon" href="{BASE}/static/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{BASE}/static/style.css">
+<link rel="stylesheet" href="{BASE}/static/style.css?v={VER}">
 </head>
 <body data-base="{BASE}">
 <a class="skip" href="#main">Skip to content</a>
@@ -122,7 +124,7 @@ def main():
     shutil.rmtree(DIST, ignore_errors=True)
     shutil.copytree(ROOT / "static", DIST / "static", ignore=shutil.ignore_patterns("freeze-widget.html"))
     css = DIST / "static/style.css"
-    css.write_text(css.read_text().replace("{{BASE}}", BASE))
+    css.write_text(css.read_text().replace("{{BASE}}", BASE).replace("{{VER}}", VER))
     for slug, p in pages.items():
         out = DIST / ("index.html" if slug == "index" else "404.html" if slug == "404" else f"{slug}/index.html")
         out.parent.mkdir(parents=True, exist_ok=True)
