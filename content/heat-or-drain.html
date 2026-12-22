@@ -1,0 +1,41 @@
+title: Leave the heat on or drain the pipes?
+order: 1
+description: How to choose between keeping an empty house at 55°F and draining the plumbing, with a cost estimate you can fill in.
+scripts: cost.js
+updated: 2026-12-21
+source: Indiana Office of Utility Consumer Counselor: Preventing frozen pipes | https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes
+source: Texas Real Estate Research Center: Vacant or unoccupied? | https://trerc.tamu.edu/wp-content/uploads/2024/03/2412.pdf
+source: The Hartford: Closing up your vacation home | https://www.thehartford.com/insights-center/home/winter-vacation-home
+source: Chubb: Ways to prevent frozen pipes | https://www.chubb.com/us-en/individuals-families/resources/ways-to-prevent-frozen-pipes.html
+---
+<p class="lede">Keep the heat on for a few weeks away, or whenever someone can check the house. Drain it when nobody will visit through a freezing winter, or when the heating can't be trusted.</p>
+<p>Either one can satisfy a typical homeowners policy. A common form covers freeze damage only if you took reasonable care to maintain heat, or shut off the water and drained the systems. Doing neither can get a claim denied.</p>
+<h2>What each choice depends on</h2>
+<div class="scroll"><table><thead><tr><th></th><th>Heat at 55°F or higher</th><th>Drained</th></tr></thead><tbody>
+<tr><th>Works if</th><td>Power and fuel never run out</td><td>Every pipe, trap and appliance was emptied</td></tr>
+<tr><th>Fails when</th><td>The furnace quits and nobody notices</td><td>Water was left in a low spot</td></tr>
+<tr><th>Needs</th><td>An alarm and a person nearby</td><td>A day of work now and another to reopen</td></tr>
+<tr><th>Good for</th><td>Trips, homes for sale, wood floors and pianos that dislike the cold</td><td>Cabins, remote houses, unreliable power</td></tr>
+</tbody></table></div>
+<p>You can shut the main water valve in both cases. With the heat on and the main closed, a split pipe releases only the water already in the plumbing. Homes with a fire sprinkler system are the exception, since closing the main may disable it.</p>
+<h2>Compare the cost</h2>
+<section class="tag" aria-label="Heating cost estimate">
+<form id="cost-form">
+<label>Usual winter heating bill per month ($)<input name="bill" type="number" min="0" value="200"></label>
+<label>Usual indoor setting (°F)<input name="home" type="number" value="68"></label>
+<label>Setting while empty (°F)<input name="away" type="number" value="55"></label>
+<label>Average outdoor temperature (°F)<input name="outside" type="number" value="35"></label>
+<label>Months empty<input name="months" type="number" min="0" step="0.5" value="4"></label>
+<label>Quote to drain and refill ($)<input name="drain" type="number" min="0" value="400"></label>
+</form>
+<div id="cost-result" class="result" aria-live="polite"></div>
+</section>
+<p class="note">The numbers in the boxes are examples to show how it works. Replace them with your own bill and a plumber's quote. The estimate assumes heating cost rises in step with the gap between indoor and outdoor temperature. It ignores sun, wind and fixed charges.</p>
+<h2>When to drain even if heat is cheaper</h2>
+<ul>
+<li>Winter storms regularly cut the power and there's no generator.</li>
+<li>The nearest person who could respond is hours away.</li>
+<li>The furnace is near the end of its life.</li>
+<li>Roads to the house close for part of the winter.</li>
+</ul>
+<p>Next: {{u:drain-down|how to drain the plumbing}}, or {{u:thermostat-settings|what to set the thermostat to}}.</p>

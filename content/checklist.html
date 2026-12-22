@@ -1,0 +1,22 @@
+title: Closing checklist
+description: A checklist for leaving a house empty, built from how long you'll be gone, the weather, and how the house gets its water and heat.
+scripts: checklist.js
+updated: 2026-12-21
+source: Indiana Office of Utility Consumer Counselor: Preventing frozen pipes | https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes
+source: University of Florida IFAS Extension: Closing your seasonal home | https://ask.ifas.ufl.edu/publication/HE887
+source: City of Hopkins, Minnesota: Winterizing a vacant home | https://www.hopkinsmn.com/DocumentCenter/View/1252/Winterizing-A--Vacant-Home-PDF
+source: Texas Real Estate Research Center: Vacant or unoccupied? | https://trerc.tamu.edu/wp-content/uploads/2024/03/2412.pdf
+---
+<p class="lede">Answer these and the list below changes to match. Your ticks are saved in this browser only.</p>
+<section class="tag" aria-label="Closing checklist">
+<form id="plan-form">
+<label>How long it'll be empty<select name="days"><option value="5">Less than a week</option><option value="13">One to two weeks</option><option value="29">Two weeks to a month</option><option value="90" selected>One to six months</option><option value="200">Longer than six months</option></select></label>
+<label>Weather while it's empty<select name="season"><option value="freeze">Freezing at times</option><option value="humid">Hot and humid</option><option value="mild">Neither</option></select></label>
+<label>Plan for the pipes<select name="plan"><option value="heat">Leave the heat on</option><option value="drain">Drain everything</option></select></label>
+<div><label><input type="checkbox" name="well" style="display:inline-block;width:1.3rem;height:1.3rem;min-height:0;vertical-align:-.2rem"> Water comes from a well</label>
+<label><input type="checkbox" name="sump" style="display:inline-block;width:1.3rem;height:1.3rem;min-height:0;vertical-align:-.2rem"> There's a sump pump</label>
+<label><input type="checkbox" name="fuel" style="display:inline-block;width:1.3rem;height:1.3rem;min-height:0;vertical-align:-.2rem"> Heated by oil or propane</label></div>
+</form>
+<div id="plan-result" class="result"></div>
+</section>
+<p>Not sure about the pipes? Read {{u:heat-or-drain|leave the heat on or drain the house}} first. The person checking on the house will want {{u:house-checks|the visit log}}.</p>

@@ -1,0 +1,26 @@
+title: Pipe freeze check
+description: Enter a ZIP code to see whether this week's forecast could freeze pipes in an empty house, with the heat on or off.
+scripts: freeze.js
+updated: 2026-12-21
+source: Multnomah County: pipe freezing threshold, citing the University of Illinois Building Research Council | https://multco.us/file/46297/download
+source: National Weather Service API | https://www.weather.gov/documentation/services-web-api
+source: Indiana Office of Utility Consumer Counselor: Preventing frozen pipes | https://secure.in.gov/oucc/watersewer/tips-and-publications/preventing-frozen-pipes
+---
+<p class="lede">Reads the hourly National Weather Service forecast for a ZIP code and compares it with the temperatures at which house pipes start to freeze.</p>
+{{freeze}}
+<h2>How the check works</h2>
+<p>Water freezes at 32°F, but pipes in a house usually hold out longer. Field tests by the Building Research Council at the University of Illinois found that uninsulated pipes in an unheated attic began to freeze when the outdoor temperature reached 20°F. That figure is the alert line on the chart.</p>
+<p>With the heat on, the check warns you when any forecast hour reaches 20°F. With the heat off, it also warns when the outdoor average over any 24 hours is at or below freezing, because an unheated house slowly follows the weather. That second rule is our own cautious reading. No study we found sets a number for it.</p>
+<h2>What it can't see</h2>
+<ul>
+<li>Wind blowing through a gap onto a pipe can freeze it above 20°F.</li>
+<li>A furnace that fails in mild weather puts the house at risk later. A forecast can't warn you about that, and {{u:leak-freeze-alarms|a freeze alarm}} can.</li>
+<li>Houses higher up or beside a lake may be colder than the forecast point.</li>
+</ul>
+<h2>If the check says high</h2>
+<ol>
+<li>Call whoever has the key. Ask them to read the thermostat and the room temperature.</li>
+<li>Have them open the cabinet doors under sinks and close the garage door.</li>
+<li>If nobody can stay on top of it, have them shut the main water valve. A pipe that splits with the water off spills far less.</li>
+<li>If the heat is out and can't be fixed that day, {{u:drain-down|drain the plumbing}}.</li>
+</ol>

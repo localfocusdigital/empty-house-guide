@@ -1,0 +1,60 @@
+@font-face{font-family:Barlow;font-weight:400;src:url("{{BASE}}/static/fonts/barlow-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url("{{BASE}}/static/fonts/barlow-latin-600-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("{{BASE}}/static/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#17313a;--soft:#4a626a;--ground:#e9f0f1;--sheet:#fff;--line:#b9cbd0;--tag:#f2c230;--red:#b3261e;--blue:#1f6f94}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.125rem/1.6 Barlow,system-ui,sans-serif}
+a{color:#145a7a;text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:.5rem;background:#fff;padding:.5rem;z-index:2}
+header,footer,main{max-width:68rem;margin:auto;padding-inline:1.25rem}
+header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding-block:1rem}
+.brand{font:700 1.5rem/1 "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 1.1rem;font-size:1.05rem}
+@media(max-width:30rem){nav{gap:0 .9rem;font-size:1rem}}
+nav a{color:var(--ink);text-decoration:none;padding:.4rem 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--tag)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:1.5rem 0 .75rem}
+h2{font-size:1.75rem;margin:2.5rem 0 .5rem}
+h3{font-size:1.125rem;font-weight:600;margin:1.5rem 0 .25rem}
+main{padding-bottom:3rem}
+main.text>*{max-width:42rem}
+.stamp,.disclosure,.note{color:var(--soft);font-size:1rem}
+.disclosure{border:1px solid var(--line);background:#fff;padding:.6rem .9rem}
+li{margin-bottom:.4rem}
+.lede{font-size:1.25rem;max-width:42rem;margin-top:0}
+.warn{border:2px solid var(--red);background:#fff;padding:.9rem 1.1rem}
+.sources{border-top:1px solid var(--line);margin-top:3rem;font-size:1rem}.sources h2{font-size:1.3rem;margin-top:1.25rem}
+.sources a{overflow-wrap:anywhere}
+/* The tools look like the tag a plumber ties on a closed valve. */
+.tag{position:relative;background:var(--sheet);border:2px solid var(--ink);border-top:3.25rem solid var(--tag);outline:2px solid var(--ink);outline-offset:-2px;border-radius:6px;padding:1.25rem;margin:1.5rem 0}
+main.text>.tag{max-width:none}
+.tag::before{content:"";position:absolute;left:50%;top:-2.35rem;width:1.4rem;height:1.4rem;margin-left:-.7rem;border-radius:50%;background:var(--ground);border:2px solid var(--ink)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;align-items:end}
+label{display:block;font-weight:600}
+input,select{display:block;width:100%;margin-top:.25rem;font:inherit;color:inherit;background:#fff;border:1px solid var(--soft);border-radius:4px;padding:.55rem .6rem;min-height:3rem}
+button{font:600 1.125rem/1 Barlow,sans-serif;min-height:3rem;padding:.6rem 1.2rem;background:var(--ink);color:#fff;border:0;border-radius:4px;cursor:pointer}
+button:hover{background:#0d2027}
+.result:not(:empty){border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1.25rem}
+.verdict{font:700 1.9rem/1.15 "Barlow Condensed",sans-serif;margin:0 0 .4rem}
+.verdict.high{color:var(--red)}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart text{font:400 13px Barlow,sans-serif;fill:var(--soft)}
+.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.95rem;padding:.2rem .55rem;border-radius:4px;pointer-events:none;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+summary{cursor:pointer;padding:.4rem 0}
+.guides{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 2.5rem;max-width:none!important}
+.guides li{border-top:1px solid var(--line);padding:.9rem 0;margin:0}
+.guides a{font-weight:600}.guides p{margin:.2rem 0 0;font-size:1rem;color:var(--soft)}
+.tasks{list-style:none;padding:0}
+.tasks li{border-bottom:1px solid var(--line);padding:.6rem 0;margin:0}
+.tasks label{display:grid;grid-template-columns:1.5rem 1fr;gap:.6rem;font-weight:600;cursor:pointer}
+.tasks input{width:1.3rem;height:1.3rem;min-height:0;margin:.25rem 0 0}
+.tasks p{margin:.1rem 0 0 2.1rem;font-size:1rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:1.25rem 2.5rem;font-size:1rem;color:var(--soft)}
+footer a{margin-right:1.25rem}
+@media print{header,footer,form,.noprint,.lede,.sources,h1+p{display:none!important}body{background:#fff;font-size:11pt}.tag{border:0;outline:0;padding:0}.tag::before{display:none}.tasks li{break-inside:avoid}}

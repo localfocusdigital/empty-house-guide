@@ -1,0 +1,11 @@
+<section class="tag" aria-label="Pipe freeze check">
+<form id="freeze-form">
+<label>ZIP code of the house<input id="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required></label>
+<label>How the house was left<select id="state">
+<option value="heat">Heat is on, water in the pipes</option>
+<option value="cold">Heat is off, water in the pipes</option>
+</select></label>
+<button>Check the week</button>
+</form>
+<div id="freeze-result" class="result" aria-live="polite"></div>
+</section>
