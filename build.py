@@ -138,8 +138,6 @@ def main():
     (DIST / ".nojekyll").touch()
     if ADS:
         (DIST / "ads.txt").write_text(f"google.com, {ADS}, DIRECT, f08c47fec0942fa0\n")
-    if CFG["custom_domain"]:
-        (DIST / "CNAME").write_text(CFG["custom_domain"] + "\n")
     print(f"built {len(pages)} pages for {BASE_URL}")
 
 
