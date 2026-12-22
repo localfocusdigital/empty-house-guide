@@ -45,10 +45,10 @@ if (typeof document !== "undefined" && document.getElementById("freeze-form")) {
     const x = i => L + i / (hours.length - 1) * (W - L - R), y = f => T + (hi - f) / (hi - lo) * (H - T - B);
     const ref = (f, c, t) => `<line x1="${L}" x2="${W - R}" y1="${y(f)}" y2="${y(f)}" stroke="${c}" stroke-width="1.5"/><text x="${L - 6}" y="${y(f) + 4}" text-anchor="end">${t}</text>`;
     let days = "";
-    hours.forEach((h, i) => { if (i && fmt(h.t, { hour: "numeric", hourCycle: "h23" }) === "00" && x(i) < W - 34) days += `<text x="${x(i)}" y="${H - 6}">${fmt(h.t, { weekday: "short" })}</text><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="#dbe5e8"/>`; });
+    hours.forEach((h, i) => { if (i && fmt(h.t, { hour: "numeric", hourCycle: "h23" }) === "00" && x(i) < W - 34) days += `<text x="${x(i)}" y="${H - 6}">${fmt(h.t, { weekday: "short" })}</text><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="#dde5e8"/>`; });
     const box = document.createElement("div");
     box.className = "chart";
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly forecast temperature with lines at 32 and 20 degrees. Daily figures are in the table below.">${days}${ref(32, "#8fa9b1", "32°")}${ref(20, "#b3261e", "20°")}<polyline fill="none" stroke="#1f6f94" stroke-width="2" stroke-linejoin="round" points="${hours.map((h, i) => x(i).toFixed(1) + "," + y(h.f).toFixed(1)).join(" ")}"/><g class="cur" hidden><line y1="${T}" y2="${H - B}" stroke="#17313a"/><circle r="4.5" fill="#1f6f94" stroke="#fff" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly forecast temperature with lines at 32 and 20 degrees. Daily figures are in the table below.">${days}${ref(32, "#8fa9b1", "32°")}${ref(20, "#a8420f", "20°")}<polyline fill="none" stroke="#33566f" stroke-width="2" stroke-linejoin="round" points="${hours.map((h, i) => x(i).toFixed(1) + "," + y(h.f).toFixed(1)).join(" ")}"/><g class="cur" hidden><line y1="${T}" y2="${H - B}" stroke="#23282e"/><circle r="4.5" fill="#33566f" stroke="#fff" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
     const svg = box.firstChild, cur = svg.querySelector(".cur"), tip = box.lastChild;
     cur.style.display = "none";
     svg.addEventListener("pointermove", e => {

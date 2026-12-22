@@ -1,60 +1,82 @@
-@font-face{font-family:Barlow;font-weight:400;src:url("{{BASE}}/static/fonts/barlow-latin-400-normal.woff2") format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:600;src:url("{{BASE}}/static/fonts/barlow-latin-600-normal.woff2") format("woff2");font-display:swap}
-@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("{{BASE}}/static/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#17313a;--soft:#4a626a;--ground:#e9f0f1;--sheet:#fff;--line:#b9cbd0;--tag:#f2c230;--red:#b3261e;--blue:#1f6f94}
+@font-face{font-family:"Gowun Batang";font-weight:400;src:url("{{BASE}}/static/fonts/gowun-batang-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Gowun Batang";font-weight:700;src:url("{{BASE}}/static/fonts/gowun-batang-latin-700-normal.woff2") format("woff2");font-display:swap}
+/* Colors are taken from the paintings: mulberry paper, ink, indigo wash, persimmon. */
+:root{color-scheme:light;--ink:#23282e;--soft:#4f5a63;--paper:#f3f4f0;--sheet:#fbfcf9;--line:#c3ccd0;--indigo:#33566f;--persimmon:#a8420f;--wash:#dde5e8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 1.125rem/1.6 Barlow,system-ui,sans-serif}
-a{color:#145a7a;text-underline-offset:.15em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:.5rem;background:#fff;padding:.5rem;z-index:2}
-header,footer,main{max-width:68rem;margin:auto;padding-inline:1.25rem}
-header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding-block:1rem}
-.brand{font:700 1.5rem/1 "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:0 1.1rem;font-size:1.05rem}
-@media(max-width:30rem){nav{gap:0 .9rem;font-size:1rem}}
-nav a{color:var(--ink);text-decoration:none;padding:.4rem 0;border-bottom:3px solid transparent}
-nav a:hover,nav a[aria-current]{border-color:var(--tag)}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:1.5rem 0 .75rem}
-h2{font-size:1.75rem;margin:2.5rem 0 .5rem}
-h3{font-size:1.125rem;font-weight:600;margin:1.5rem 0 .25rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.7 "Gowun Batang",Georgia,serif}
+strong,b,th{font-weight:700}
+a{color:var(--indigo);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--persimmon)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:.5rem;background:#fff;padding:.5rem;z-index:3}
+header,footer,main{max-width:70rem;margin:auto;padding-inline:1.25rem}
+header{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.25rem 2rem;align-items:center;justify-content:space-between;padding-block:1.1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none}
+.brand img{width:2rem;height:2rem}
+nav{display:flex;flex-wrap:wrap;gap:0 1.3rem}
+nav a{color:var(--ink);text-decoration:none;padding:.35rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--persimmon);color:var(--ink)}
+h1,h2{font-weight:700;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.1rem);letter-spacing:-.01em;margin:1.5rem 0 .75rem}
+h2{font-size:1.6rem;margin:2.75rem 0 .5rem}
+h3{font-size:1.125rem;margin:1.5rem 0 .25rem}
 main{padding-bottom:3rem}
-main.text>*{max-width:42rem}
+main.text>*{max-width:41rem}
 .stamp,.disclosure,.note{color:var(--soft);font-size:1rem}
-.disclosure{border:1px solid var(--line);background:#fff;padding:.6rem .9rem}
-li{margin-bottom:.4rem}
-.lede{font-size:1.25rem;max-width:42rem;margin-top:0}
-.warn{border:2px solid var(--red);background:#fff;padding:.9rem 1.1rem}
-.sources{border-top:1px solid var(--line);margin-top:3rem;font-size:1rem}.sources h2{font-size:1.3rem;margin-top:1.25rem}
+.disclosure{border:1px solid var(--line);background:var(--sheet);padding:.6rem .9rem}
+li{margin-bottom:.45rem}
+.lede{font-size:1.22rem;max-width:41rem;margin-top:0}
+.warn{border:2px solid var(--persimmon);background:var(--sheet);padding:.2rem 1.1rem}
+.sources{border-top:1px solid var(--line);margin-top:3rem;font-size:1rem}.sources h2{font-size:1.25rem;margin-top:1.25rem}
 .sources a{overflow-wrap:anywhere}
-/* The tools look like the tag a plumber ties on a closed valve. */
-.tag{position:relative;background:var(--sheet);border:2px solid var(--ink);border-top:3.25rem solid var(--tag);outline:2px solid var(--ink);outline-offset:-2px;border-radius:6px;padding:1.25rem;margin:1.5rem 0}
+/* Home scene runs under the header, with the headline in its empty sky. */
+.scene{position:relative;margin:-5rem calc(50% - 50vw) 0;height:clamp(30rem,36vw,44rem);background:url("{{BASE}}/static/art/hero.webp") right 40%/cover no-repeat;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.scene div{max-width:70rem;margin:auto;padding:clamp(7rem,10vw,11rem) 1.25rem 0}
+.scene h1{max-width:7em;margin:0 0 .75rem}.scene .lede{max-width:21rem}
+.scene+.tag{margin-top:-1.5rem}
+.top{display:grid;grid-template-columns:minmax(0,41rem) minmax(0,1fr);gap:2rem;align-items:center;max-width:none!important}
+.top img,.guides img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
+.top img{width:118%;margin-left:-9%}
+/* Uneven corners, like a frame drawn by hand. */
+.tag{position:relative;background:var(--sheet);border:2px solid var(--ink);border-radius:14rem .6rem 11rem .5rem/.6rem 12rem .5rem 14rem;padding:1.75rem;margin:1.5rem 0}
 main.text>.tag{max-width:none}
-.tag::before{content:"";position:absolute;left:50%;top:-2.35rem;width:1.4rem;height:1.4rem;margin-left:-.7rem;border-radius:50%;background:var(--ground);border:2px solid var(--ink)}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;align-items:end}
-label{display:block;font-weight:600}
-input,select{display:block;width:100%;margin-top:.25rem;font:inherit;color:inherit;background:#fff;border:1px solid var(--soft);border-radius:4px;padding:.55rem .6rem;min-height:3rem}
-button{font:600 1.125rem/1 Barlow,sans-serif;min-height:3rem;padding:.6rem 1.2rem;background:var(--ink);color:#fff;border:0;border-radius:4px;cursor:pointer}
-button:hover{background:#0d2027}
+label{display:block;font-weight:700}
+input,select{display:block;width:100%;margin-top:.25rem;font:inherit;font-weight:400;color:inherit;background:#fff;border:1px solid var(--soft);border-radius:3px;padding:.5rem .6rem;min-height:3rem}
+input[type=checkbox]{accent-color:var(--persimmon)}
+button{font:700 1.125rem/1 "Gowun Batang",Georgia,serif;min-height:3rem;padding:.6rem 1.2rem;background:var(--persimmon);color:#fff;border:0;border-radius:3px;cursor:pointer}
+button:hover{background:#86330a}
 .result:not(:empty){border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1.25rem}
-.verdict{font:700 1.9rem/1.15 "Barlow Condensed",sans-serif;margin:0 0 .4rem}
-.verdict.high{color:var(--red)}
+.verdict{font-size:1.6rem;font-weight:700;line-height:1.25;margin:0 0 .4rem}
+.verdict.high{color:var(--persimmon)}
 .chart{position:relative}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.chart text{font:400 13px Barlow,sans-serif;fill:var(--soft)}
-.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.95rem;padding:.2rem .55rem;border-radius:4px;pointer-events:none;white-space:nowrap}
+.chart text{font:400 14px "Gowun Batang",Georgia,serif;fill:var(--soft)}
+.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.95rem;padding:.1rem .55rem;border-radius:3px;pointer-events:none;white-space:nowrap}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{text-align:left;vertical-align:top;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--line)}
 .scroll{overflow-x:auto}
 summary{cursor:pointer;padding:.4rem 0}
-.guides{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 2.5rem;max-width:none!important}
-.guides li{border-top:1px solid var(--line);padding:.9rem 0;margin:0}
-.guides a{font-weight:600}.guides p{margin:.2rem 0 0;font-size:1rem;color:var(--soft)}
+.guides{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1.5rem 2.5rem;max-width:none!important}
+.guides li{margin:0}
+.guides a{font-weight:700;font-size:1.2rem;line-height:1.35;color:var(--ink);text-decoration-color:var(--line)}.guides a:hover{color:var(--persimmon)}
+.guides p{margin:.3rem 0 0;font-size:1rem;color:var(--soft)}
 .tasks{list-style:none;padding:0}
 .tasks li{border-bottom:1px solid var(--line);padding:.6rem 0;margin:0}
-.tasks label{display:grid;grid-template-columns:1.5rem 1fr;gap:.6rem;font-weight:600;cursor:pointer}
-.tasks input{width:1.3rem;height:1.3rem;min-height:0;margin:.25rem 0 0}
+.tasks label{display:grid;grid-template-columns:1.5rem 1fr;gap:.6rem;cursor:pointer}
+.tasks input{width:1.3rem;height:1.3rem;min-height:0;margin:.3rem 0 0}
 .tasks p{margin:.1rem 0 0 2.1rem;font-size:1rem;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding-block:1.25rem 2.5rem;font-size:1rem;color:var(--soft)}
 footer a{margin-right:1.25rem}
-@media print{header,footer,form,.noprint,.lede,.sources,h1+p{display:none!important}body{background:#fff;font-size:11pt}.tag{border:0;outline:0;padding:0}.tag::before{display:none}.tasks li{break-inside:avoid}}
+@media(max-width:68rem){
+.scene{margin-top:0;height:auto;background:none;-webkit-mask:none;mask:none}
+.scene div{padding-top:.5rem}.scene .lede,.scene h1{max-width:none}
+.scene::after{content:"";display:block;aspect-ratio:67/45;background:url("{{BASE}}/static/art/hero-small.webp") center/cover;-webkit-mask:linear-gradient(transparent,#000 14% 88%,transparent);mask:linear-gradient(transparent,#000 14% 88%,transparent)}
+.scene+.tag{margin-top:0}
+}
+@media(min-width:40rem) and (max-width:68rem){.scene::after{aspect-ratio:2/1}}
+@media(max-width:52rem){
+.top{grid-template-columns:1fr;gap:0}.top img{order:-1;width:100%;max-width:26rem;margin:0 auto}.top h1{margin-top:0}
+.tag{padding:1.4rem 1.1rem}
+}
+@media(max-width:30rem){nav{gap:0 .9rem;font-size:1rem}}
+@media print{header,footer,form,.noprint,.lede,.sources,h1+p,.top img{display:none!important}body{background:#fff;font-size:11pt}.top{display:block}.tag{border:0;padding:0}.tasks li{break-inside:avoid}}

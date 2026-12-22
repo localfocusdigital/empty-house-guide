@@ -55,7 +55,7 @@ def expand(text, pages):
 def guide_list(pages):
     items = sorted((p for p in pages.values() if "order" in p), key=lambda p: int(p["order"]))
     return '<ul class="guides">' + "".join(
-        f'<li><a href="{url(p["slug"])}">{esc(p["title"])}</a><p>{esc(p["description"])}</p></li>' for p in items) + "</ul>"
+        f'<li><img src="{BASE}/static/art/spot-{p["slug"]}.webp" alt="" width="900" height="600" loading="lazy"><a href="{url(p["slug"])}">{esc(p["title"])}</a><p>{esc(p["description"])}</p></li>' for p in items) + "</ul>"
 
 
 def render(p, pages):
@@ -66,7 +66,7 @@ def render(p, pages):
     head = [f"<title>{esc(full)}</title>", f'<meta name="description" content="{esc(p["description"])}">',
             f'<link rel="canonical" href="{canon}">', f'<meta property="og:title" content="{esc(p["title"])}">',
             f'<meta property="og:description" content="{esc(p["description"])}">', f'<meta property="og:url" content="{canon}">',
-            '<meta property="og:type" content="website">']
+            '<meta property="og:type" content="website">', f'<meta property="og:image" content="{BASE_URL}/static/art/share.jpg">', '<meta name="twitter:card" content="summary_large_image">']
     if slug == "404":
         head.append('<meta name="robots" content="noindex">')
     if CFG["google_site_verification"]:
@@ -85,6 +85,8 @@ def render(p, pages):
         top += f'<p class="stamp">Reviewed {date.fromisoformat(p["updated"]).strftime("%B %-d, %Y")}</p>'
         if TAG and "{{shop:" in p["body"]:
             top += '<p class="disclosure">Some links here are paid. As an Amazon Associate this site earns from qualifying purchases.</p>'
+    if article:
+        top = f'<div class="top"><div>{top}</div><img src="{BASE}/static/art/spot-{slug}.webp" alt="{esc(p["art"])}" width="900" height="600"></div>'
     src = ""
     if p["sources"]:
         src = '<section class="sources"><h2>Sources</h2><ul>' + "".join(
@@ -101,7 +103,7 @@ def render(p, pages):
 </head>
 <body data-base="{BASE}">
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="{url('index')}">{esc(CFG["site_name"])}</a><nav aria-label="Main">{nav}</nav></header>
+<header><a class="brand" href="{url('index')}"><img src="{BASE}/static/icon.svg" alt="" width="32" height="32">{esc(CFG["site_name"])}</a><nav aria-label="Main">{nav}</nav></header>
 <main id="main" class="{p.get('layout', 'text')}">
 {top}
 {body}
