@@ -68,7 +68,7 @@ summary{cursor:pointer;padding:.4rem 0}
 footer{border-top:1px solid var(--line);padding-block:1.25rem 2.5rem;font-size:1rem;color:var(--soft)}
 footer a{margin-right:1.25rem}
 @media(max-width:68rem){
-.scene{margin-top:0;height:auto;background:none;-webkit-mask:none;mask:none}
+.scene{margin:0 -1.25rem;height:auto;background:none;-webkit-mask:none;mask:none}
 .scene div{padding-top:.5rem}.scene .lede,.scene h1{max-width:none}
 .scene::after{content:"";display:block;aspect-ratio:67/45;background:url("{{BASE}}/static/art/hero-small.webp?v={{VER}}") center/cover;-webkit-mask:linear-gradient(transparent,#000 14% 88%,transparent);mask:linear-gradient(transparent,#000 14% 88%,transparent)}
 .scene+.tag{margin-top:0}
